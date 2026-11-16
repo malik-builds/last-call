@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40" role="img" aria-label="Capybara">
+  <g fill="#9a6b3f">
+    <rect x="6" y="14" width="34" height="18" rx="9" />
+    <rect x="30" y="8" width="22" height="16" rx="7" />
+    <rect x="34" y="4" width="5" height="6" rx="2.5" />
+    <rect x="10" y="28" width="5" height="9" rx="2" />
+    <rect x="19" y="28" width="5" height="9" rx="2" />
+    <rect x="29" y="28" width="5" height="9" rx="2" />
+  </g>
+  <rect x="46" y="13" width="6" height="7" rx="3" fill="#6e4a2a" />
+  <circle cx="42" cy="13" r="1.6" fill="#1d1a16" />
+</svg>

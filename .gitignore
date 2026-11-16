@@ -1,0 +1,6 @@
+# Personal submission notes stay on this machine
+SUBMISSION.md
+
+.DS_Store
+node_modules/
+.claude/

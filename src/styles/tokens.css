@@ -1,0 +1,59 @@
+/* Design tokens. Station paper outside, departure board inside. */
+:root {
+  /* Surfaces */
+  --paper: oklch(94.5% 0.022 86);
+  --paper-deep: oklch(90% 0.03 84);
+  --card: oklch(98% 0.012 88);
+  --board: oklch(20% 0.018 255);
+  --board-raised: oklch(25% 0.02 255);
+  --board-line: oklch(33% 0.02 255);
+
+  /* Ink */
+  --ink: oklch(21% 0.02 60);
+  --ink-soft: oklch(42% 0.02 60);
+  --ink-faint: oklch(47% 0.02 70);
+  --on-board: oklch(93% 0.02 90);
+  --on-board-soft: oklch(72% 0.02 250);
+
+  /* Meaning */
+  --amber: oklch(85% 0.165 86);
+  --signal: oklch(61% 0.225 31);
+  --signal-deep: oklch(50% 0.2 30);
+  /* Signal red dark enough to carry small white text (AA). */
+  --signal-strong: oklch(55% 0.22 31);
+  --go: oklch(80% 0.16 152);
+  --calm: oklch(74% 0.1 235);
+  --focus: oklch(55% 0.2 262);
+
+  /* Type */
+  --font-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-xs: 0.72rem;
+  --text-sm: 0.86rem;
+  --text-base: clamp(1rem, 0.95rem + 0.2vw, 1.08rem);
+  --text-lg: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  --text-title: clamp(1.7rem, 1.2rem + 2.2vw, 3rem);
+  --text-giant: clamp(4.2rem, 1rem + 15vw, 12.5rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.85rem;
+  --space-4: 1.25rem;
+  --space-5: 2rem;
+  --space-6: 3.25rem;
+  --page-gutter: clamp(1rem, 4vw, 3.5rem);
+  --page-max: 78rem;
+
+  /* Shape and depth */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 22px;
+  --shadow-card: 0 1px 0 oklch(100% 0 0 / 0.7) inset, 0 18px 40px -22px oklch(30% 0.05 60 / 0.45);
+  --shadow-board: 0 30px 60px -30px oklch(15% 0.03 255 / 0.75);
+
+  /* Motion */
+  --duration-fast: 140ms;
+  --duration-normal: 320ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="Last Call tells you the latest moment you can start each task and still finish, using how long things really take you."
+    />
+    <title>Last Call — start by, not due by</title>
+    <link rel="icon" href="assets/capybara.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="src/styles/fonts.css" />
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/board.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#board-heading">Skip to the board</a>
+
+    <header class="masthead">
+      <p class="wordmark" aria-label="Last Call"><span>Last</span><span>Call</span></p>
+      <p class="tagline">Deadlines tell you when it&rsquo;s due. This tells you when to <em>start</em>.</p>
+      <p class="clock">
+        <span class="clock-label">Now</span>
+        <time id="clock" class="clock-time">--:--</time>
+      </p>
+    </header>
+
+    <main>
+      <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+      <section id="hero" class="hero" aria-label="Next departure">
+        <!-- Replaced as soon as the app starts. Still here = the script could not load. -->
+        <div class="hero-empty">
+          <h1 class="hero-task">Last Call has not started.</h1>
+          <p>
+            If you opened this page by double-clicking the file, your browser blocked it. Open the live link
+            instead, or run <code>python3 -m http.server 8477</code> in this folder and visit
+            <code>localhost:8477</code>. JavaScript also needs to be turned on.
+          </p>
+        </div>
+      </section>
+
+      <section class="board" aria-labelledby="board-heading">
+        <header class="board-head">
+          <h2 id="board-heading">Departures</h2>
+          <p id="board-summary" class="board-summary"></p>
+          <button id="clear-done" class="ghost-button on-dark" type="button" data-action="clear-done" hidden>
+            Clear departed
+          </button>
+        </header>
+        <div class="board-scroll">
+          <table class="board-table">
+            <thead>
+              <tr>
+                <th scope="col">Status</th>
+                <th scope="col">Task</th>
+                <th scope="col">Due</th>
+                <th scope="col">You said</th>
+                <th scope="col">Really</th>
+                <th scope="col">Start by</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="board-rows"></tbody>
+          </table>
+        </div>
+        <div class="track" aria-labelledby="track-heading">
+          <h3 id="track-heading">Next 24 hours</h3>
+          <div id="track" class="track-lane"></div>
+          <ul class="track-key">
+            <li><span class="key-swatch is-work"></span>When you&rsquo;d be working</li>
+            <li><span class="key-swatch is-busy"></span>Busy (school, sleep)</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="lower">
+        <section class="ticket" aria-labelledby="add-heading">
+          <h2 id="add-heading">Add a departure</h2>
+          <form id="add-form" novalidate>
+            <label class="field field-wide">
+              <span>What is it?</span>
+              <input id="task-title" name="title" type="text" maxlength="60" autocomplete="off" placeholder="Math problem set" required />
+            </label>
+            <fieldset class="field field-wide">
+              <legend>Kind</legend>
+              <div id="task-category" class="chips"></div>
+            </fieldset>
+            <label class="field field-wide">
+              <span>Due</span>
+              <input id="task-due" name="due" type="datetime-local" required />
+            </label>
+            <fieldset class="field field-wide estimate">
+              <legend>How long do you <em>think</em> it&rsquo;ll take?</legend>
+              <div class="estimate-row">
+                <input id="task-estimate" name="estimate" type="number" min="1" max="600" inputmode="numeric" value="30" aria-label="Minutes" />
+                <span class="estimate-unit">min</span>
+                <div class="chips" role="group" aria-label="Quick picks">
+                  <button type="button" class="chip" data-action="estimate" data-minutes="15">15</button>
+                  <button type="button" class="chip" data-action="estimate" data-minutes="30">30</button>
+                  <button type="button" class="chip" data-action="estimate" data-minutes="45">45</button>
+                  <button type="button" class="chip" data-action="estimate" data-minutes="60">60</button>
+                  <button type="button" class="chip" data-action="estimate" data-minutes="90">90</button>
+                </div>
+              </div>
+            </fieldset>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <button class="primary-button" type="submit">Put it on the board</button>
+          </form>
+        </section>
+
+        <section class="report" aria-labelledby="report-heading">
+          <h2 id="report-heading">Your honesty report</h2>
+          <p class="report-lede">What you say it&rsquo;ll take, against what it actually takes.</p>
+          <div id="report"></div>
+        </section>
+      </div>
+
+      <details class="hours">
+        <summary>When are you busy?</summary>
+        <p>Last Call never plans work inside these hours.</p>
+        <div id="hours" class="hours-grid"></div>
+      </details>
+    </main>
+
+    <footer class="colophon">
+      <div class="colophon-actions">
+        <button class="ghost-button" type="button" data-action="load-sample">Load a sample week</button>
+        <button class="ghost-button is-danger" type="button" data-action="reset">Clear everything</button>
+      </div>
+      <p>Everything stays in this browser. No account, no tracking.</p>
+      <img
+        class="stowaway"
+        src="assets/capybara.svg"
+        width="28"
+        height="20"
+        alt="A capybara, riding along"
+        title="You found the capybara. It is never late."
+      />
+    </footer>
+  </body>
+</html>

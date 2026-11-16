@@ -1,0 +1,12 @@
+{
+  "name": "last-call",
+  "version": "1.0.0",
+  "description": "Last Call: a planner that tells you the latest moment you can start and still finish.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8477"
+  },
+  "license": "MIT"
+}
