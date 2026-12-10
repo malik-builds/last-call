@@ -6,7 +6,7 @@ A planner for students that answers one question: *what is the latest moment I c
 
 Built for the Teens Hack Houston Hackathon 2026 (theme: productivity).
 
-**Try it live:** https://malikmarketing1011-coder.github.io/last-call/ (press **Load a sample week**)
+**Try it live:** https://malik-builds.github.io/last-call/ (press **Load a sample week**)
 
 ## The problem
 
